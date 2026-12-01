@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">₹</div>
+
+            <div>
+                <h2>Expense<span>Pro</span></h2>
+                <small>FINANCE DASHBOARD</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#" class="nav-item active">▦ &nbsp; Overview</a>
+            <a href="#transactions" class="nav-item">↔ &nbsp; Transactions</a>
+            <a href="#analytics" class="nav-item">◉ &nbsp; Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="avatar">R</div>
+
+            <div>
+                <strong>Rahul</strong>
+                <small>Personal Account</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">FINANCIAL OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="subheading">
+                    Manage your money. Understand your spending.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="date-label" id="current-date"></span>
+
+                <button class="primary-button" id="open-form">
+                    + Add Transaction
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- FINANCIAL SUMMARY -->
+        <section class="summary-grid">
+
+            <article class="summary-card balance-card">
+                <div class="card-heading">
+                    <span>Total Balance</span>
+                    <span class="card-icon">₹</span>
+                </div>
+
+                <h2 id="balance">₹0.00</h2>
+
+                <p class="card-caption">
+                    Income minus expenses
+                </p>
+            </article>
+
+
+            <article class="summary-card">
+                <div class="card-heading">
+                    <span>Total Income</span>
+                    <span class="card-icon income-icon">↗</span>
+                </div>
+
+                <h2 id="income">₹0.00</h2>
+
+                <p class="card-caption">
+                    Money received
+                </p>
+            </article>
+
+
+            <article class="summary-card">
+                <div class="card-heading">
+                    <span>Total Expenses</span>
+                    <span class="card-icon expense-icon">↘</span>
+                </div>
+
+                <h2 id="expenses">₹0.00</h2>
+
+                <p class="card-caption">
+                    Money spent
+                </p>
+            </article>
+
+        </section>
+
+
+        <!-- TRANSACTIONS AND ANALYTICS -->
+        <section class="content-grid">
+
+            <article class="panel" id="transactions">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Your latest financial activity</p>
+                    </div>
+
+                    <select id="transaction-filter">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+                    </select>
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TRANSACTION</th>
+                                <th>CATEGORY</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Loading transactions...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <article class="panel" id="analytics">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Expense Breakdown</h2>
+                        <p>Spending by category</p>
+                    </div>
+                </div>
+
+                <div class="category-list" id="category-list">
+                    <p class="empty-state">
+                        Loading expense categories...
+                    </p>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>Expense Tracker Pro</span>
+            <span>Personal Finance Management</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD TRANSACTION MODAL -->
+<div class="modal-overlay" id="transaction-modal">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+            <h2>Add Transaction</h2>
+
+            <button
+                type="button"
+                class="close-button"
+                id="close-form"
+            >
+                ×
+            </button>
+        </div>
+
+
+        <form id="transaction-form">
+
+            <label for="title">Transaction Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="e.g. Grocery shopping"
+                maxlength="100"
+                required
+            >
+
+
+            <label for="amount">Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+
+            <label for="transaction-type">Transaction Type</label>
+            <select id="transaction-type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Choose category</option>
+            </select>
+
+
+            <label for="transaction-date">Date</label>
+            <input
+                type="date"
+                id="transaction-date"
+                required
+            >
+
+
+            <label for="description">Description (Optional)</label>
+            <textarea
+                id="description"
+                placeholder="Add a note..."
+            ></textarea>
+
+
+            <p class="form-message" id="form-message"></p>
+
+            <button
+                type="submit"
+                class="primary-button submit-button"
+            >
+                Save Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
